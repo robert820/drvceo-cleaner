@@ -40,14 +40,14 @@
 
 | 文件 | 大小 | VirusTotal |
 | --- | --- | --- |
-| `DrvCeoCleaner.exe` | `7.15 MB` | [VirusTotal](https://www.virustotal.com/gui/file/4e23af9badc730908d6bd3c41f6a0aa83fef34c14adf4f99132d62dbb59f4b53) |
+| `DrvCeoCleaner-v1.0.0.exe` | `7.15 MB` | [VirusTotal](https://www.virustotal.com/gui/file/4e23af9badc730908d6bd3c41f6a0aa83fef34c14adf4f99132d62dbb59f4b53) |
 
 <details><summary><strong>SHA-256 哈希值与验证指令</strong></summary>
 
 `4e23af9badc730908d6bd3c41f6a0aa83fef34c14adf4f99132d62dbb59f4b53`
 
 ```powershell
-certutil -hashfile DrvCeoCleaner.exe SHA256
+certutil -hashfile DrvCeoCleaner-v1.0.0.exe SHA256
 ```
 
 </details>
