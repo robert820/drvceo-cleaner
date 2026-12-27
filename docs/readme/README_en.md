@@ -56,8 +56,8 @@ certutil -hashfile DrvCeoCleaner-v1.0.0.exe SHA256
 
 | OS | Support | Notes |
 | --- | --- | --- |
-| Windows 11 / 10 (64-bit / 32-bit) | Full Support | Administrator privileges required |
-| Windows 7 SP1 | Full Support | Portable single executable |
+| Windows 11 / 10 (64-bit) | Verified | Administrator privileges required; portable single executable |
+| Windows 10 (32-bit) / Windows 7 SP1 | Not tested | 32-bit compatible build, not yet verified on real hardware or VM |
 
 ## Support & Official Page
 
