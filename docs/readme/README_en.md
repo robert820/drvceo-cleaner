@@ -56,8 +56,9 @@ certutil -hashfile DrvCeoCleaner-v1.0.0.exe SHA256
 
 | OS | Support | Notes |
 | --- | --- | --- |
-| Windows 11 / 10 (64-bit) | Verified | Administrator privileges required; portable single executable |
-| Windows 10 (32-bit) / Windows 7 SP1 | Not tested | 32-bit compatible build, not yet verified on real hardware or VM |
+| Windows 11 / 10 (64-bit) | Core verified (known close crash) | Administrator privileges required; current `v1.0.0` runs on Win10/8.1/8 (64/32-bit), but triggers `0xC0000005` on window close (tracked for fix) |
+| Windows 10 (32-bit) / Windows 8.1 / 8 (64/32-bit) | Known close crash | Launches normally, triggers `0xC0000005` on close (tracked for fix) |
+| Windows 7 SP1 (64-bit / 32-bit) | Unsupported (`v1.0.0` launch crash) | Fails at startup with `0xC06D007E` (`KERNELBASE.dll`) |
 
 ## Support & Official Page
 
