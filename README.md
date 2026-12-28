@@ -40,27 +40,34 @@
 
 | 檔案 | 大小 | VirusTotal |
 | --- | --- | --- |
-| `DrvCeoCleaner-v1.0.0.exe` | `7.15 MB` | [VirusTotal](https://www.virustotal.com/gui/file/4e23af9badc730908d6bd3c41f6a0aa83fef34c14adf4f99132d62dbb59f4b53) |
+| `DrvCeoCleaner-v1.0.1.exe` | `7.15 MB`（`7,499,776 bytes`） | [68/70 通過（2 低噪音誤報）](https://www.virustotal.com/gui/file/a87f6617fcd05046dd40a42d8fb511c8005e0317199446ae719b88bcf599447e) |
 
 <details><summary><strong>SHA-256 雜湊值與驗證指令</strong></summary>
 
-`4e23af9badc730908d6bd3c41f6a0aa83fef34c14adf4f99132d62dbb59f4b53`
+`a87f6617fcd05046dd40a42d8fb511c8005e0317199446ae719b88bcf599447e`
 
 ```powershell
-certutil -hashfile DrvCeoCleaner-v1.0.0.exe SHA256
+certutil -hashfile DrvCeoCleaner-v1.0.1.exe SHA256
 ```
 
 </details>
 
-> 本執行檔未購買商業 EV 程式碼簽章，部分防毒軟體可能出現啟發式誤報，建議下載後比對上方 SHA-256 雜湊值。
+> 本執行檔未購買商業 EV 程式碼簽章，2026-12-28 VirusTotal 掃描為 68/70 通過（僅 Gridinsoft、Trapmine 兩家低噪音啟發式誤報，一線防毒全數未檢出），建議下載後比對上方 SHA-256 雜湊值。
+
+## 更新紀錄
+
+- **v1.0.1（2026-12-28）**
+  - 修正連結 `YY_Thunks_for_Win7.obj` 時於主執行緒退出清理 TLS 引發的關閉閃退（`0xC0000005`），改以 `run_gui_thread()` 隔離 Slint 事件迴圈。
+  - 修正 Windows 7 SP1 缺少 `combase.dll` 導致啟動即以 `0xC06D007E` 閃退的問題（新增 `__pfnDliFailureHook2` 將延遲載入安全導向 `ole32.dll`）。
+  - 於 6 台 VM（Win10／8.1／8／7 SP1 64 與 32 位元）完成 `WM_CLOSE` 2/2 實測，結束碼皆為 `0x00000000`、Event ID 1000 = `0`。
 
 ## 系統需求
 
 | 作業系統 | 支援狀態 | 說明 |
 | --- | --- | --- |
-| Windows 11 / 10 (64-bit) | 核心功能已實測（已知關閉異常） | 需系統管理員權限；現行 `v1.0.0` 於 Win10/8.1/8（64/32 位元）可正常執行，但關閉視窗時可能發生 `0xC0000005`（已追蹤待修補版） |
-| Windows 10 (32-bit) / Windows 8.1 / 8 (64/32-bit) | 已知關閉異常 | 可正常啟動，關閉視窗時觸發 `0xC0000005`（已追蹤待修補版） |
-| Windows 7 SP1 (64-bit / 32-bit) | 不支援（`v1.0.0` 啟動閃退） | 實測啟動即以 `0xC06D007E`（`KERNELBASE.dll`）結束 |
+| Windows 11 / 10 (64-bit) | 核心功能已實測（`v1.0.1` 關閉穩定性 PASS） | 需系統管理員權限；`v1.0.1` 於 Win10 x64 實測啟動與關閉 `0x00000000`／Event ID 1000 = `0`（已修復 `0xC0000005`） |
+| Windows 10 (32-bit) / Windows 8.1 / 8 (64/32-bit) | 啟動與關閉穩定性已實測（`v1.0.1`） | 2026-12-28 實測啟動與關閉 `0x00000000`／Event ID 1000 = `0`（32 位元與 Win8.1／8 實際清理流程尚未單獨實測） |
+| Windows 7 SP1 (64-bit / 32-bit) | 啟動與關閉穩定性已實測（`v1.0.1`） | `v1.0.1` 已修正 `combase.dll` 啟動相容性；2026-12-28 於 `win7-64`、`win7-32` 實測啟動與關閉 `0x00000000`／Event ID 1000 = `0`（實際清理流程尚未單獨實測） |
 
 ## 常見問題
 

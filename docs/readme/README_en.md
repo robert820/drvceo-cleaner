@@ -40,25 +40,34 @@ Visit [GitHub Releases](https://github.com/robert820/drvceo-cleaner/releases/lat
 
 | File | Size | VirusTotal |
 | --- | --- | --- |
-| `DrvCeoCleaner-v1.0.0.exe` | `7.15 MB` | [VirusTotal](https://www.virustotal.com/gui/file/4e23af9badc730908d6bd3c41f6a0aa83fef34c14adf4f99132d62dbb59f4b53) |
+| `DrvCeoCleaner-v1.0.1.exe` | `7.15 MB` (`7,499,776 bytes`) | [68/70 clean (2 low-noise heuristics)](https://www.virustotal.com/gui/file/a87f6617fcd05046dd40a42d8fb511c8005e0317199446ae719b88bcf599447e) |
 
 <details><summary><strong>SHA-256 Hash and Verification Command</strong></summary>
 
-`4e23af9badc730908d6bd3c41f6a0aa83fef34c14adf4f99132d62dbb59f4b53`
+`a87f6617fcd05046dd40a42d8fb511c8005e0317199446ae719b88bcf599447e`
 
 ```powershell
-certutil -hashfile DrvCeoCleaner-v1.0.0.exe SHA256
+certutil -hashfile DrvCeoCleaner-v1.0.1.exe SHA256
 ```
 
 </details>
+
+> This executable is not signed with a commercial EV certificate. VirusTotal scan (2026-12-28): 68/70 clean (only Gridinsoft and Trapmine low-noise heuristic flags; all Tier-1 engines undetected). Please verify the SHA-256 hash after downloading.
+
+## Changelog
+
+- **v1.0.1 (2026-12-28)**
+  - Fixed close crash (`0xC0000005`) caused by `YY_Thunks_for_Win7.obj` TLS teardown ordering on the main thread by moving the Slint event loop into `run_gui_thread()`.
+  - Fixed Windows 7 SP1 startup crash (`0xC06D007E` due to missing `combase.dll`) by adding a `__pfnDliFailureHook2` delay-load hook that redirects `combase.dll` to `ole32.dll`.
+  - Verified 2/2 `WM_CLOSE` cycles across 6 VMs (Win10 / 8.1 / 8 / 7 SP1, 64-bit and 32-bit): all exited with `0x00000000` and Event ID 1000 = `0`.
 
 ## System Requirements
 
 | OS | Support | Notes |
 | --- | --- | --- |
-| Windows 11 / 10 (64-bit) | Core verified (known close crash) | Administrator privileges required; current `v1.0.0` runs on Win10/8.1/8 (64/32-bit), but triggers `0xC0000005` on window close (tracked for fix) |
-| Windows 10 (32-bit) / Windows 8.1 / 8 (64/32-bit) | Known close crash | Launches normally, triggers `0xC0000005` on close (tracked for fix) |
-| Windows 7 SP1 (64-bit / 32-bit) | Unsupported (`v1.0.0` launch crash) | Fails at startup with `0xC06D007E` (`KERNELBASE.dll`) |
+| Windows 11 / 10 (64-bit) | Core verified (`v1.0.1` close stability PASS) | Administrator privileges required; `v1.0.1` verified launch & close on Win10 x64 (`0x00000000`, Event ID 1000 = `0`; `0xC0000005` fixed) |
+| Windows 10 (32-bit) / Windows 8.1 / 8 (64/32-bit) | Launch & close verified (`v1.0.1`) | Verified on 2026-12-28 (`0x00000000`, Event ID 1000 = `0`); cleanup flows on 32-bit and Win8.1/8 have not been tested separately |
+| Windows 7 SP1 (64-bit / 32-bit) | Launch & close verified (`v1.0.1`) | `v1.0.1` fixes `combase.dll` startup compatibility; verified on `win7-64` and `win7-32` (`0x00000000`, Event ID 1000 = `0`); cleanup flows have not been tested separately |
 
 ## Support & Official Page
 
